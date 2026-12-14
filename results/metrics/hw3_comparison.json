@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "name": "KD student FP32, sequence length 100",
+    "ndcg_at_10": 0.5876572340807069,
+    "recall_at_10": 0.9087235228539576,
+    "mrr_at_10": 0.48724595653943814,
+    "median_ms": 0.88305,
+    "p95_ms": 0.985205,
+    "throughput_requests_s": 1119.0681832577106,
+    "serialized_model_size_mb": 3.033479690551758,
+    "peak_process_memory_mb": 266.80078125
+  },
+  "candidates": {
+    "fp32_length_50": "hw3_fp32_len50.json",
+    "fp32_length_20": "hw3_fp32_len20.json",
+    "int8_length_100": "hw3_int8_len100.json",
+    "int8_length_50": "hw3_int8_len50.json",
+    "pruned_30_percent_ffn_length_50": "hw3_pruned30_len50.json"
+  },
+  "selected": {
+    "name": "KD student, sequence length 50, INT8 Linear and Embedding weights",
+    "ndcg_at_10": 0.5900418041890064,
+    "recall_at_10": 0.9002229654403567,
+    "mrr_at_10": 0.4929997588965016,
+    "median_ms": 0.70545,
+    "p95_ms": 0.810625,
+    "throughput_requests_s": 1389.8784050978516,
+    "serialized_model_size_mb": 0.9507732391357422,
+    "peak_process_memory_mb": 303.8984375
+  },
+  "derived": {
+    "absolute_ndcg_change": 0.0023845701082995,
+    "median_speedup": 1.2517556169820681,
+    "p95_speedup": 1.2153646945253195,
+    "throughput_increase_fraction": 0.24199529319800694,
+    "serialized_size_reduction_fraction": 0.686568810369463,
+    "teacher_to_final_median_speedup": 4.630095683606209,
+    "teacher_to_final_size_reduction_fraction": 0.8858327362663344
+  },
+  "decision": {
+    "sequence_length_20": "rejected: quality loss exceeds the 0.01 NDCG budget",
+    "unstructured_pruning": "rejected: no dense checkpoint reduction or CPU speedup",
+    "sequence_length_50": "accepted: lower latency without quality loss",
+    "int8": "accepted: required to meet the 1 MiB deployment-size limit"
+  }
+}

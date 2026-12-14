@@ -1,0 +1,28 @@
+{
+  "baseline_checkpoint": "checkpoints/hw2_student_kd_seed42/best.pt",
+  "evaluation_seed": 12026,
+  "evaluation_negatives": 100,
+  "target": {
+    "median_latency_ms": 1.0,
+    "p95_latency_ms": 1.0,
+    "serialized_model_size_mb": 1.0,
+    "peak_process_memory_mb": 320.0,
+    "maximum_absolute_ndcg_loss": 0.01
+  },
+  "sequence_lengths": [100, 50, 20],
+  "pruning": {
+    "method": "global L1 unstructured over FFN Linear weights",
+    "amount": 0.3
+  },
+  "quantization": {
+    "linear": "dynamic INT8",
+    "embedding": "weight-only UINT8 with float qparams"
+  },
+  "benchmark": {
+    "threads": 1,
+    "batch_size": 1,
+    "candidates": 1000,
+    "warmup": 100,
+    "iterations": 500
+  }
+}

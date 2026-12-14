@@ -70,7 +70,12 @@ class SASRec(nn.Module):
 
     def encode(self, sequences: torch.Tensor) -> torch.Tensor:
         batch, length = sequences.shape
-        positions = torch.arange(length, device=sequences.device).expand(batch, length)
+        # QuantizedEmbedding requires contiguous indices on the CPU backend.
+        positions = (
+            torch.arange(length, device=sequences.device)
+            .expand(batch, length)
+            .contiguous()
+        )
         padding_mask = sequences.eq(0)
         x = self.item_embedding(sequences) * (self.hidden_dim**0.5)
         x = self.dropout(x + self.position_embedding(positions))

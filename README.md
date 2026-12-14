@@ -44,6 +44,21 @@ control experiment.
 Final HW2 results aggregate seeds 42, 43, and 44. KD uses one positive and 32
 shared negative candidates per sequence.
 
+## Homework 3
+
+The third assignment turns the previous experiments into a measurable CPU
+deployment strategy. It evaluates sequence truncation, magnitude pruning, and
+INT8 post-training quantization, then selects the smallest configuration that
+meets latency, memory, size, and ranking-quality constraints.
+
+- [Homework 3 report](docs/hw3_project_report.md)
+- [Strategy configuration](configs/hw3_strategy.json)
+- [HW3 comparison](results/metrics/hw3_comparison.json)
+
+The selected model combines a 50-event history with dynamic INT8 Linear layers
+and weight-only quantized Embeddings. No retraining of the HW2 checkpoint is
+required.
+
 The HW1 teacher checkpoint is reused and is not retrained. Run the new HW2
 experiments with:
 

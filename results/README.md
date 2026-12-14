@@ -18,3 +18,6 @@ committed.
 - `metrics/hw2_student_{plain,kd}_seed{42,43,44}.json`: multi-seed runs.
 - `benchmarks/hw1_cpu.json`: corrected teacher benchmark using the same
   100-warm-up/500-iteration protocol as HW2.
+- `metrics/hw3_*.json`: per-variant quality, latency, memory, and state size for
+  sequence truncation, pruning, and INT8 experiments.
+- `metrics/hw3_comparison.json`: decision summary and final HW3 configuration.
