@@ -1,0 +1,44 @@
+{
+  "source": "KuaiRec 2.0 big_matrix.csv",
+  "source_sha256": "4ee1a72ff9ce4e86ef50525da9dfd7aefcefa717b37c9d570010f689c42f4ef9",
+  "preprocessing": {
+    "positive_rule": "every recorded view is an ordered interaction",
+    "item_mapping": "video_id + 1; item 0 reserved for padding",
+    "ordering": "user_id, timestamp, video_id with stable sort",
+    "minimum_history": 5,
+    "split": "leave-two-out per user: penultimate validation, final test",
+    "training_negatives": "resampled each epoch; exclude training-prefix positives only",
+    "evaluation_negatives": "fixed by seed; exclude every known user positive",
+    "evaluation_seed": 12026
+  },
+  "raw": {
+    "rows": 12530806,
+    "users": 7176,
+    "items": 10728,
+    "timestamp_min": 1592872451.373,
+    "timestamp_max": 1599694332.427,
+    "watch_ratio_mean": 0.9445059205741885,
+    "watch_ratio_median": 0.7234709645714674,
+    "watch_ratio_p95": 2.335096539149556,
+    "missing_values": {
+      "user_id": 0,
+      "video_id": 0,
+      "timestamp": 0,
+      "watch_ratio": 0
+    }
+  },
+  "processed": {
+    "users": 7176,
+    "items_with_padding_excluded": 10728,
+    "interactions": 12530806,
+    "sequence_length": {
+      "min": 100,
+      "p25": 883.0,
+      "median": 1846.5,
+      "p75": 2461.0,
+      "p95": 3244.5,
+      "max": 16015,
+      "mean": 1746.2104236343366
+    }
+  }
+}

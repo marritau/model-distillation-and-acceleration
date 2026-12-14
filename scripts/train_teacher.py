@@ -22,11 +22,14 @@ def main() -> None:
     parser.add_argument("--sequences", type=Path, default=Path("data/processed/sequences.npz"))
     parser.add_argument("--output-dir", type=Path, default=Path("checkpoints/hw1_teacher"))
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--seed", type=int, help="Override the config seed")
     parser.add_argument("--eval-users", type=int, default=None,
                         help="Override users evaluated each epoch; final test remains full")
     args = parser.parse_args()
 
     config = json.loads(args.config.read_text(encoding="utf-8"))
+    if args.seed is not None:
+        config["seed"] = args.seed
     set_seed(config["seed"])
     store = SequenceStore.load(args.sequences)
     dataset = SASRecTrainDataset(store, config["max_len"], config["seed"])
@@ -56,6 +59,8 @@ def main() -> None:
     training_start = time.perf_counter()
 
     for epoch in range(1, config["epochs"] + 1):
+        # Use a reproducible but different negative sample stream each epoch.
+        dataset.set_epoch(epoch - 1)
         model.train()
         epoch_start = time.perf_counter()
         loss_sum = 0.0
@@ -78,7 +83,7 @@ def main() -> None:
             "validation",
             config["max_len"],
             negatives=config["eval_negatives"],
-            seed=config["seed"],
+            seed=config.get("evaluation_seed", 2026),
             device=args.device,
             max_users=args.eval_users or config.get("validation_users_per_epoch"),
             batch_size=config["batch_size"],
@@ -111,7 +116,7 @@ def main() -> None:
         "test",
         config["max_len"],
         negatives=config["eval_negatives"],
-        seed=config["seed"] + 10_000,
+        seed=config.get("evaluation_seed", 2026) + 10_000,
         device=args.device,
         max_users=None,
         batch_size=config["batch_size"],

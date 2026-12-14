@@ -20,4 +20,5 @@ Create the processed sequence store with:
 
 Raw and processed data are intentionally excluded from Git. The preprocessing
 script records the source SHA-256 digest and all split rules in
-`data/processed/metadata.json`.
+`data/processed/metadata.json`; the corresponding small metadata record is
+version-controlled as `data/metadata.json`.

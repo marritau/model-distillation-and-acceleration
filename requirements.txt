@@ -1,5 +1,5 @@
-numpy>=1.26,<2
-pandas>=2.2,<3
-psutil>=5.9,<8
-pytest>=8,<10
-torch>=2.3,<3
+numpy==1.26.4
+pandas==2.3.3
+psutil==6.0.0
+pytest==8.4.2
+torch==2.3.0

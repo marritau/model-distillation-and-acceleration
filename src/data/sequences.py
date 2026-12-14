@@ -102,6 +102,11 @@ class SASRecTrainDataset(Dataset[tuple[torch.Tensor, torch.Tensor, torch.Tensor]
         self.store = store
         self.max_len = max_len
         self.seed = seed
+        self.epoch = 0
+
+    def set_epoch(self, epoch: int) -> None:
+        """Select a reproducible but different negative sample stream per epoch."""
+        self.epoch = epoch
 
     def __len__(self) -> int:
         return len(self.store)
@@ -117,8 +122,10 @@ class SASRecTrainDataset(Dataset[tuple[torch.Tensor, torch.Tensor, torch.Tensor]
         negatives = np.zeros(self.max_len, dtype=np.int64)
         nxt = int(sequence[-1])
         pos = self.max_len - 1
-        seen = set(int(x) for x in self.store.sequence(index))
-        rng = np.random.default_rng(self.seed + index)
+        # Training sampling may only use the training prefix. Validation and test
+        # interactions are deliberately excluded to avoid temporal leakage.
+        seen = set(int(x) for x in sequence)
+        rng = np.random.default_rng(self.seed + index + self.epoch * len(self.store))
 
         for item in reversed(sequence[:-1]):
             inputs[pos] = int(item)
@@ -147,4 +154,7 @@ def evaluation_case(store: SequenceStore, user_index: int, split: str, max_len: 
         history, target = full[:-1], int(full[-1])
     else:
         raise ValueError("split must be 'validation' or 'test'")
-    return pad_history(history, max_len), target, set(int(x) for x in history)
+    # Evaluation uses all observed positives only to prevent false negatives in
+    # the candidate pool. They are never exposed to the model input.
+    all_known_positives = set(int(x) for x in full)
+    return pad_history(history, max_len), target, all_known_positives
