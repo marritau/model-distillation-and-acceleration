@@ -9,9 +9,10 @@ dataset and follows one continuous experimental line across three assignments:
 3. combine architectural compression, sequence truncation, and INT8
    quantization into a production-oriented acceleration strategy.
 
-Training is performed on a Kaggle GPU. Final latency, memory, and model-size
-measurements are performed on the same local CPU under a fixed benchmark
-protocol.
+The current teacher and all student runs are trained locally on CPU. Final
+latency, memory, and model-size measurements use the same local CPU under a
+fixed benchmark protocol; the scripts also accept a CUDA device for future
+larger experiments.
 
 ## Homework 1
 
@@ -39,6 +40,9 @@ control experiment.
 - [Plain student summary](results/metrics/hw2_student_plain.json)
 - [Distilled student summary](results/metrics/hw2_student_kd.json)
 - [HW2 comparison](results/metrics/hw2_comparison.json)
+
+Final HW2 results aggregate seeds 42, 43, and 44. KD uses one positive and 32
+shared negative candidates per sequence.
 
 The HW1 teacher checkpoint is reused and is not retrained. Run the new HW2
 experiments with:

@@ -1,0 +1,99 @@
+{
+  "model": "SASRec student plain",
+  "config": {
+    "seed": 43,
+    "max_len": 100,
+    "hidden_dim": 64,
+    "num_blocks": 2,
+    "num_heads": 2,
+    "dropout": 0.2,
+    "batch_size": 128,
+    "epochs": 5,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "eval_negatives": 100,
+    "early_stopping_patience": 2,
+    "validation_users_per_epoch": 7176,
+    "distillation": false
+  },
+  "model_summary": {
+    "parameters": 793152,
+    "trainable_parameters": 793152,
+    "fp32_size_mb": 3.025634765625
+  },
+  "best_validation_ndcg_at_10": 0.5648600754531654,
+  "test": {
+    "users": 7176,
+    "ndcg_at_10": 0.5524294762864795,
+    "recall_at_10": 0.8879598662207357,
+    "mrr_at_10": 0.44815793606554727
+  },
+  "epochs_completed": 5,
+  "total_training_seconds": 259.49149300000863,
+  "teacher_checkpoint_reused": null,
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.3.0+cpu",
+    "device": "cpu",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch_threads": 14
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "total_loss": 0.8813283610762211,
+      "task_loss": 0.8813283610762211,
+      "kd_loss": 0.0,
+      "seconds": 48.78101039999456,
+      "users": 7176,
+      "ndcg_at_10": 0.4814516919003782,
+      "recall_at_10": 0.8196767001114827,
+      "mrr_at_10": 0.37671343853409067
+    },
+    {
+      "epoch": 2,
+      "total_loss": 0.5528555815679985,
+      "task_loss": 0.5528555815679985,
+      "kd_loss": 0.0,
+      "seconds": 45.946182499988936,
+      "users": 7176,
+      "ndcg_at_10": 0.48255397831877866,
+      "recall_at_10": 0.8209308807134894,
+      "mrr_at_10": 0.37818273212294967
+    },
+    {
+      "epoch": 3,
+      "total_loss": 0.4956726212250559,
+      "task_loss": 0.4956726212250559,
+      "kd_loss": 0.0,
+      "seconds": 47.07730830000946,
+      "users": 7176,
+      "ndcg_at_10": 0.5032054388480459,
+      "recall_at_10": 0.8486622073578596,
+      "mrr_at_10": 0.3968587974022766
+    },
+    {
+      "epoch": 4,
+      "total_loss": 0.4569163066253327,
+      "task_loss": 0.4569163066253327,
+      "kd_loss": 0.0,
+      "seconds": 48.46480940000038,
+      "users": 7176,
+      "ndcg_at_10": 0.5362436992722548,
+      "recall_at_10": 0.8758361204013378,
+      "mrr_at_10": 0.4311900006193492
+    },
+    {
+      "epoch": 5,
+      "total_loss": 0.4200775659920877,
+      "task_loss": 0.4200775659920877,
+      "kd_loss": 0.0,
+      "seconds": 50.35223039999255,
+      "users": 7176,
+      "ndcg_at_10": 0.5648600754531654,
+      "recall_at_10": 0.8929765886287625,
+      "mrr_at_10": 0.4625904138132419
+    }
+  ],
+  "evaluation_seed": 12026
+}

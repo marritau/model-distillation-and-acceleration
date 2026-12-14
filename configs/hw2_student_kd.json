@@ -1,5 +1,6 @@
 {
   "seed": 42,
+  "evaluation_seed": 2026,
   "max_len": 100,
   "hidden_dim": 64,
   "num_blocks": 2,
@@ -11,9 +12,10 @@
   "weight_decay": 0.0,
   "eval_negatives": 100,
   "early_stopping_patience": 2,
-  "validation_users_per_epoch": 1024,
+  "validation_users_per_epoch": 7176,
   "distillation": true,
   "temperature": 2.0,
   "task_weight": 0.8,
-  "kd_weight": 0.2
+  "kd_weight": 0.2,
+  "distillation_candidates": 33
 }

@@ -6,6 +6,7 @@ import platform
 import time
 from pathlib import Path
 
+import numpy as np
 import torch
 from torch.optim import Adam
 from torch.utils.data import DataLoader
@@ -28,6 +29,28 @@ def model_from_config(num_items: int, config: dict) -> SASRec:
     )
 
 
+def sample_listwise_candidates(
+    sequences: torch.Tensor,
+    targets: torch.Tensor,
+    num_items: int,
+    candidate_count: int,
+    rng: np.random.Generator,
+) -> torch.Tensor:
+    """Create one-positive candidate sets without training-prefix false negatives."""
+    rows: list[list[int]] = []
+    for sequence, target in zip(sequences.cpu().numpy(), targets.cpu().numpy()):
+        forbidden = set(int(item) for item in sequence if item != 0)
+        forbidden.add(int(target))
+        negatives: list[int] = []
+        while len(negatives) < candidate_count - 1:
+            item = int(rng.integers(1, num_items + 1))
+            if item not in forbidden:
+                negatives.append(item)
+                forbidden.add(item)
+        rows.append([int(target), *negatives])
+    return torch.as_tensor(rows, dtype=torch.long, device=sequences.device)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, required=True)
@@ -35,10 +58,13 @@ def main() -> None:
     parser.add_argument("--teacher-checkpoint", type=Path)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--seed", type=int, help="Override the config seed")
     parser.add_argument("--eval-users", type=int, default=None)
     args = parser.parse_args()
 
     config = json.loads(args.config.read_text(encoding="utf-8"))
+    if args.seed is not None:
+        config["seed"] = args.seed
     use_distillation = bool(config.get("distillation", False))
     if use_distillation and args.teacher_checkpoint is None:
         parser.error("--teacher-checkpoint is required when distillation=true")
@@ -76,6 +102,8 @@ def main() -> None:
     training_start = time.perf_counter()
 
     for epoch in range(1, config["epochs"] + 1):
+        dataset.set_epoch(epoch - 1)
+        candidate_rng = np.random.default_rng(config["seed"] + epoch * 1_000_003)
         student.train()
         epoch_start = time.perf_counter()
         total_sum = task_sum = kd_sum = 0.0
@@ -84,23 +112,38 @@ def main() -> None:
             positives = positives.to(args.device)
             negatives = negatives.to(args.device)
             optimizer.zero_grad(set_to_none=True)
-            student_positive, student_negative = student.training_logits(
-                sequences, positives, negatives
+            # Encode once and reuse the representations for task and KD losses.
+            student_features = student.encode(sequences)
+            student_positive, student_negative = student.training_logits_from_features(
+                student_features, positives, negatives
             )
+            task = sasrec_loss(student_positive, student_negative, positives)
             if teacher is None:
-                total = task = sasrec_loss(student_positive, student_negative, positives)
+                total = task
                 kd = torch.zeros((), device=args.device)
             else:
+                # The final positive is the next item for the complete training
+                # prefix. Both models score the same listwise candidate set.
+                candidates = sample_listwise_candidates(
+                    sequences,
+                    positives[:, -1],
+                    store.num_items,
+                    config["distillation_candidates"],
+                    candidate_rng,
+                )
+                student_scores = student.score_candidates_from_features(
+                    student_features[:, -1, :], candidates
+                )
+                # Teacher weights are frozen and no autograd graph is retained.
                 with torch.inference_mode():
-                    teacher_positive, teacher_negative = teacher.training_logits(
-                        sequences, positives, negatives
+                    teacher_features = teacher.encode(sequences)
+                    teacher_scores = teacher.score_candidates_from_features(
+                        teacher_features[:, -1, :], candidates
                     )
                 total, task, kd = combined_distillation_loss(
-                    student_positive,
-                    student_negative,
-                    teacher_positive,
-                    teacher_negative,
-                    positives,
+                    task,
+                    student_scores,
+                    teacher_scores,
                     config["temperature"],
                     config["task_weight"],
                     config["kd_weight"],
@@ -117,7 +160,7 @@ def main() -> None:
             "validation",
             config["max_len"],
             negatives=config["eval_negatives"],
-            seed=config["seed"],
+            seed=config.get("evaluation_seed", 2026),
             device=args.device,
             max_users=args.eval_users or config.get("validation_users_per_epoch"),
             batch_size=config["batch_size"],
@@ -133,6 +176,8 @@ def main() -> None:
         history.append(row)
         print(json.dumps(row), flush=True)
         if validation.ndcg_at_10 > best_ndcg:
+            # Model selection uses validation only. Test is evaluated once after
+            # the best checkpoint has been fixed.
             best_ndcg = validation.ndcg_at_10
             stale_epochs = 0
             torch.save(
@@ -156,7 +201,7 @@ def main() -> None:
         "test",
         config["max_len"],
         negatives=config["eval_negatives"],
-        seed=config["seed"] + 10_000,
+        seed=config.get("evaluation_seed", 2026) + 10_000,
         device=args.device,
         max_users=None,
         batch_size=config["batch_size"],

@@ -12,8 +12,8 @@
     "logical_cpus": 20,
     "torch": "2.3.0+cpu",
     "numpy": "1.26.4",
-    "rss_mb_after_benchmark": 269.921875,
-    "peak_working_set_mb": 269.921875
+    "rss_mb_after_benchmark": 266.8984375,
+    "peak_working_set_mb": 266.8984375
   },
   "model": {
     "parameters": 793152,
@@ -27,66 +27,66 @@
       "batch_size": 1,
       "candidates": 100,
       "iterations": 500,
-      "mean_ms": 0.41914819999999997,
-      "median_ms": 0.4032,
-      "p90_ms": 0.46834,
-      "p95_ms": 0.5230049999999998,
-      "throughput_requests_s": 2385.7909923029615
+      "mean_ms": 0.3715544,
+      "median_ms": 0.35825,
+      "p90_ms": 0.40124,
+      "p95_ms": 0.45369499999999985,
+      "throughput_requests_s": 2691.3959301787304
     },
     {
       "sequence_length": 20,
       "batch_size": 1,
       "candidates": 1000,
       "iterations": 500,
-      "mean_ms": 0.4416216,
-      "median_ms": 0.43125,
-      "p90_ms": 0.48088000000000003,
-      "p95_ms": 0.5051149999999999,
-      "throughput_requests_s": 2264.3819958081763
+      "mean_ms": 0.381301,
+      "median_ms": 0.3759,
+      "p90_ms": 0.40683,
+      "p95_ms": 0.41951999999999995,
+      "throughput_requests_s": 2622.59999318124
     },
     {
       "sequence_length": 50,
       "batch_size": 1,
       "candidates": 100,
       "iterations": 500,
-      "mean_ms": 0.5929326,
-      "median_ms": 0.5831500000000001,
-      "p90_ms": 0.62802,
-      "p95_ms": 0.6527749999999998,
-      "throughput_requests_s": 1686.5323309934383
+      "mean_ms": 0.5306255999999999,
+      "median_ms": 0.5159,
+      "p90_ms": 0.56406,
+      "p95_ms": 0.6122099999999999,
+      "throughput_requests_s": 1884.5679514897136
     },
     {
       "sequence_length": 50,
       "batch_size": 1,
       "candidates": 1000,
       "iterations": 500,
-      "mean_ms": 0.6071498000000001,
-      "median_ms": 0.5995,
-      "p90_ms": 0.6468100000000001,
-      "p95_ms": 0.677155,
-      "throughput_requests_s": 1647.0399891427123
+      "mean_ms": 0.5450826,
+      "median_ms": 0.52895,
+      "p90_ms": 0.5719099999999999,
+      "p95_ms": 0.6028349999999998,
+      "throughput_requests_s": 1834.5843363923193
     },
     {
       "sequence_length": 100,
       "batch_size": 1,
       "candidates": 100,
       "iterations": 500,
-      "mean_ms": 0.9952934,
-      "median_ms": 0.99085,
-      "p90_ms": 1.06027,
-      "p95_ms": 1.1118949999999999,
-      "throughput_requests_s": 1004.7288568375917
+      "mean_ms": 0.8773390000000001,
+      "median_ms": 0.86915,
+      "p90_ms": 0.91581,
+      "p95_ms": 0.9608949999999998,
+      "throughput_requests_s": 1139.8102671829247
     },
     {
       "sequence_length": 100,
       "batch_size": 1,
       "candidates": 1000,
       "iterations": 500,
-      "mean_ms": 1.0092546,
-      "median_ms": 1.01125,
-      "p90_ms": 1.06834,
-      "p95_ms": 1.1166399999999999,
-      "throughput_requests_s": 990.8302622549355
+      "mean_ms": 0.8886124,
+      "median_ms": 0.88345,
+      "p90_ms": 0.9150600000000001,
+      "p95_ms": 0.9518899999999998,
+      "throughput_requests_s": 1125.3500401299825
     }
   ]
 }

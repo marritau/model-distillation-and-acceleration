@@ -15,3 +15,6 @@ committed.
 - `metrics/hw2_comparison.json`: frozen teacher/plain/KD comparison.
 - `benchmarks/hw2_student_plain_cpu.json`: plain-student CPU benchmark.
 - `benchmarks/hw2_student_kd_cpu.json`: distilled-student CPU benchmark.
+- `metrics/hw2_student_{plain,kd}_seed{42,43,44}.json`: multi-seed runs.
+- `benchmarks/hw1_cpu.json`: corrected teacher benchmark using the same
+  100-warm-up/500-iteration protocol as HW2.

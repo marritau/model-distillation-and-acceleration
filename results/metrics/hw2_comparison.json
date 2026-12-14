@@ -2,61 +2,202 @@
   "protocol": {
     "dataset": "KuaiRec 2.0 big_matrix",
     "split": "leave-two-out per user",
-    "evaluation": "one positive plus 100 deterministic sampled negatives",
+    "evaluation": "one positive plus 100 fixed negatives excluding all known positives",
     "epochs": 5,
-    "seed": 42,
-    "cpu_benchmark": "one thread, batch 1, sequence length 100, 1000 candidates"
+    "student_seeds": [
+      42,
+      43,
+      44
+    ],
+    "distillation": "listwise KL over one positive and 32 negatives"
   },
-  "models": {
-    "teacher_fp32": {
+  "teacher": {
+    "seed": 42,
+    "test": {
+      "users": 7176,
+      "ndcg_at_10": 0.6057697724333101,
+      "recall_at_10": 0.9180602006688964,
+      "mrr_at_10": 0.5078663888446531
+    },
+    "model_summary": {
       "parameters": 2179456,
-      "theoretical_size_mib": 8.31396484375,
-      "ndcg_at_10": 0.6034355501545037,
-      "recall_at_10": 0.9222408026755853,
-      "mrr_at_10": 0.5030675996708626,
-      "median_latency_ms": 4.87525,
-      "p95_latency_ms": 5.490505,
-      "peak_process_working_set_mib": 281.51171875
+      "trainable_parameters": 2179456,
+      "fp32_size_mb": 8.31396484375
     },
-    "student_plain_fp32": {
-      "parameters": 793152,
-      "theoretical_size_mib": 3.025634765625,
-      "ndcg_at_10": 0.5542593375254865,
-      "recall_at_10": 0.8908862876254181,
-      "mrr_at_10": 0.4492958782360974,
-      "median_latency_ms": 1.01125,
-      "p95_latency_ms": 1.11664,
-      "peak_process_working_set_mib": 269.921875,
-      "training_seconds": 73.8442761999977
+    "benchmark": {
+      "protocol": {
+        "threads": 1,
+        "warmup": 100,
+        "iterations": 500,
+        "precision": "FP32",
+        "timer": "time.perf_counter_ns"
+      },
+      "measurement": {
+        "sequence_length": 100,
+        "batch_size": 1,
+        "candidates": 1000,
+        "iterations": 500,
+        "mean_ms": 3.2876318,
+        "median_ms": 3.2663,
+        "p90_ms": 3.42605,
+        "p95_ms": 3.519305,
+        "throughput_requests_s": 304.17031493611904
+      },
+      "peak_working_set_mb": 280.24609375,
+      "checkpoint_size_mb": 8.327898025512695
+    }
+  },
+  "plain_student": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "runs": [
+      {
+        "seed": 42,
+        "users": 7176,
+        "ndcg_at_10": 0.559183618087708,
+        "recall_at_10": 0.8935340022296544,
+        "mrr_at_10": 0.4550326485109108
+      },
+      {
+        "seed": 43,
+        "users": 7176,
+        "ndcg_at_10": 0.5524294762864795,
+        "recall_at_10": 0.8879598662207357,
+        "mrr_at_10": 0.44815793606554727
+      },
+      {
+        "seed": 44,
+        "users": 7176,
+        "ndcg_at_10": 0.554513399779114,
+        "recall_at_10": 0.8889353400222966,
+        "mrr_at_10": 0.450338153191416
+      }
+    ],
+    "ndcg_at_10": {
+      "mean": 0.5553754980511005,
+      "sample_std": 0.0034586150321620148
     },
-    "student_kd_fp32": {
+    "recall_at_10": {
+      "mean": 0.8901430694908955,
+      "sample_std": 0.0029768617558550998
+    },
+    "mrr_at_10": {
+      "mean": 0.45117624592262473,
+      "sample_std": 0.0035131492099237213
+    },
+    "training_seconds": {
+      "mean": 258.2141476000009,
+      "sample_std": 1.12785897636204
+    },
+    "model_summary": {
       "parameters": 793152,
-      "theoretical_size_mib": 3.025634765625,
-      "ndcg_at_10": 0.5566382941365657,
-      "recall_at_10": 0.8910256410256411,
-      "mrr_at_10": 0.45248137530746413,
-      "median_latency_ms": 1.0036,
-      "p95_latency_ms": 1.14085,
-      "peak_process_working_set_mib": 269.0859375,
-      "training_seconds": 108.70857180000166
+      "trainable_parameters": 793152,
+      "fp32_size_mb": 3.025634765625
+    },
+    "benchmark": {
+      "protocol": {
+        "threads": 1,
+        "warmup": 100,
+        "iterations": 500,
+        "precision": "FP32",
+        "timer": "time.perf_counter_ns"
+      },
+      "measurement": {
+        "sequence_length": 100,
+        "batch_size": 1,
+        "candidates": 1000,
+        "iterations": 500,
+        "mean_ms": 0.8886124,
+        "median_ms": 0.88345,
+        "p90_ms": 0.9150600000000001,
+        "p95_ms": 0.9518899999999998,
+        "throughput_requests_s": 1125.3500401299825
+      },
+      "peak_working_set_mb": 266.8984375,
+      "checkpoint_size_mb": 3.033357620239258
+    }
+  },
+  "kd_student": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "runs": [
+      {
+        "seed": 42,
+        "users": 7176,
+        "ndcg_at_10": 0.5876572340807069,
+        "recall_at_10": 0.9087235228539576,
+        "mrr_at_10": 0.48724595653943814
+      },
+      {
+        "seed": 43,
+        "users": 7176,
+        "ndcg_at_10": 0.5915168862144397,
+        "recall_at_10": 0.907329988851728,
+        "mrr_at_10": 0.4927965904868113
+      },
+      {
+        "seed": 44,
+        "users": 7176,
+        "ndcg_at_10": 0.582029425047885,
+        "recall_at_10": 0.9044035674470458,
+        "mrr_at_10": 0.48137917839005007
+      }
+    ],
+    "ndcg_at_10": {
+      "mean": 0.5870678484476772,
+      "sample_std": 0.004771112177997593
+    },
+    "recall_at_10": {
+      "mean": 0.9068190263842437,
+      "sample_std": 0.00220483914647077
+    },
+    "mrr_at_10": {
+      "mean": 0.4871405751387665,
+      "sample_std": 0.005709435495434118
+    },
+    "training_seconds": {
+      "mean": 255.66038963333025,
+      "sample_std": 57.976904500932804
+    },
+    "model_summary": {
+      "parameters": 793152,
+      "trainable_parameters": 793152,
+      "fp32_size_mb": 3.025634765625
+    },
+    "benchmark": {
+      "protocol": {
+        "threads": 1,
+        "warmup": 100,
+        "iterations": 500,
+        "precision": "FP32",
+        "timer": "time.perf_counter_ns"
+      },
+      "measurement": {
+        "sequence_length": 100,
+        "batch_size": 1,
+        "candidates": 1000,
+        "iterations": 500,
+        "mean_ms": 0.8936006,
+        "median_ms": 0.88305,
+        "p90_ms": 0.9233300000000001,
+        "p95_ms": 0.9852049999999997,
+        "throughput_requests_s": 1119.0681832577106
+      },
+      "peak_working_set_mb": 266.80078125,
+      "checkpoint_size_mb": 3.033479690551758
     }
   },
   "derived": {
-    "parameter_reduction_percent": 63.60871409957475,
-    "theoretical_size_reduction_percent": 63.60871409957475,
-    "teacher_to_kd_median_speedup": 4.858,
-    "teacher_to_kd_p95_speedup": 4.813,
-    "kd_ndcg_gain_over_plain": 0.0023789566110792,
-    "kd_mrr_gain_over_plain": 0.0031854970713667,
-    "kd_fraction_of_plain_ndcg_gap_recovered_percent": 4.837
-  },
-  "kd_tuning": {
-    "temperature": 2.0,
-    "pilot_task_weight": 0.6,
-    "pilot_kd_weight": 0.4,
-    "pilot_validation_ndcg_at_10": 0.5761288167740297,
-    "selected_task_weight": 0.8,
-    "selected_kd_weight": 0.2,
-    "selected_validation_ndcg_at_10": 0.5838258449645719
+    "kd_ndcg_mean_gain": 0.031692350396576696,
+    "kd_fraction_of_plain_teacher_gap_recovered": 0.6288879200087241,
+    "parameter_reduction_fraction": 0.6360779937745933,
+    "median_speedup": 3.6988845478738464,
+    "p95_speedup": 3.572155033723947
   }
 }

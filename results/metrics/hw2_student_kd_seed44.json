@@ -1,0 +1,103 @@
+{
+  "model": "SASRec student KD",
+  "config": {
+    "seed": 44,
+    "max_len": 100,
+    "hidden_dim": 64,
+    "num_blocks": 2,
+    "num_heads": 2,
+    "dropout": 0.2,
+    "batch_size": 128,
+    "epochs": 5,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "eval_negatives": 100,
+    "early_stopping_patience": 2,
+    "validation_users_per_epoch": 7176,
+    "distillation": true,
+    "temperature": 2.0,
+    "task_weight": 0.8,
+    "kd_weight": 0.2,
+    "distillation_candidates": 33
+  },
+  "model_summary": {
+    "parameters": 793152,
+    "trainable_parameters": 793152,
+    "fp32_size_mb": 3.025634765625
+  },
+  "best_validation_ndcg_at_10": 0.5914615062867522,
+  "test": {
+    "users": 7176,
+    "ndcg_at_10": 0.582029425047885,
+    "recall_at_10": 0.9044035674470458,
+    "mrr_at_10": 0.48137917839005007
+  },
+  "epochs_completed": 5,
+  "total_training_seconds": 202.37529909999284,
+  "teacher_checkpoint_reused": "checkpoints\\hw1_teacher_corrected\\best.pt",
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.3.0+cpu",
+    "device": "cpu",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch_threads": 14
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "total_loss": 1.174240047471565,
+      "task_loss": 0.893533820645851,
+      "kd_loss": 2.297064843930696,
+      "seconds": 39.92105399999127,
+      "users": 7176,
+      "ndcg_at_10": 0.5180636629178978,
+      "recall_at_10": 0.8659420289855072,
+      "mrr_at_10": 0.41074464484790607
+    },
+    {
+      "epoch": 2,
+      "total_loss": 0.5507485103188899,
+      "task_loss": 0.5560932525417261,
+      "kd_loss": 0.5293695111023752,
+      "seconds": 69.20614389999537,
+      "users": 7176,
+      "ndcg_at_10": 0.5414140389669607,
+      "recall_at_10": 0.870819397993311,
+      "mrr_at_10": 0.4390620852577375
+    },
+    {
+      "epoch": 3,
+      "total_loss": 0.46229187804355953,
+      "task_loss": 0.5032177374028323,
+      "kd_loss": 0.2985884011314626,
+      "seconds": 28.299810800002888,
+      "users": 7176,
+      "ndcg_at_10": 0.5513901044693432,
+      "recall_at_10": 0.8857302118171684,
+      "mrr_at_10": 0.4473744049831028
+    },
+    {
+      "epoch": 4,
+      "total_loss": 0.4021097688298476,
+      "task_loss": 0.45846178657130193,
+      "kd_loss": 0.17670167329018577,
+      "seconds": 28.679710999989766,
+      "users": 7176,
+      "ndcg_at_10": 0.584014527110175,
+      "recall_at_10": 0.9042642140468228,
+      "mrr_at_10": 0.4836286851232527
+    },
+    {
+      "epoch": 5,
+      "total_loss": 0.35540385622727244,
+      "task_loss": 0.42249000752181337,
+      "kd_loss": 0.08705920817559226,
+      "seconds": 28.827794900003937,
+      "users": 7176,
+      "ndcg_at_10": 0.5914615062867522,
+      "recall_at_10": 0.9141583054626533,
+      "mrr_at_10": 0.4903458508078099
+    }
+  ],
+  "evaluation_seed": 12026
+}

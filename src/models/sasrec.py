@@ -83,6 +83,14 @@ class SASRec(nn.Module):
         self, sequences: torch.Tensor, positives: torch.Tensor, negatives: torch.Tensor
     ) -> tuple[torch.Tensor, torch.Tensor]:
         features = self.encode(sequences)
+        return self.training_logits_from_features(features, positives, negatives)
+
+    def training_logits_from_features(
+        self,
+        features: torch.Tensor,
+        positives: torch.Tensor,
+        negatives: torch.Tensor,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
         positive_logits = (features * self.item_embedding(positives)).sum(dim=-1)
         negative_logits = (features * self.item_embedding(negatives)).sum(dim=-1)
         return positive_logits, negative_logits
@@ -91,8 +99,13 @@ class SASRec(nn.Module):
         self, sequences: torch.Tensor, candidates: torch.Tensor
     ) -> torch.Tensor:
         features = self.encode(sequences)[:, -1, :]
+        return self.score_candidates_from_features(features, candidates)
+
+    def score_candidates_from_features(
+        self, final_features: torch.Tensor, candidates: torch.Tensor
+    ) -> torch.Tensor:
         candidate_vectors = self.item_embedding(candidates)
-        return torch.einsum("bd,bcd->bc", features, candidate_vectors)
+        return torch.einsum("bd,bcd->bc", final_features, candidate_vectors)
 
 
 def parameter_summary(model: nn.Module) -> dict[str, int | float]:

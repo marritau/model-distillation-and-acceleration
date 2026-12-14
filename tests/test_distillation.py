@@ -2,32 +2,24 @@ import torch
 
 from src.training.distillation import (
     combined_distillation_loss,
-    pairwise_logit_distillation_loss,
+    listwise_logit_distillation_loss,
 )
 
 
 def test_kd_loss_is_zero_for_identical_logits():
-    positive = torch.tensor([[0.0, 1.0, 2.0]])
-    negative = torch.tensor([[0.0, -1.0, -2.0]])
-    mask = torch.tensor([[0, 1, 1]])
-    loss = pairwise_logit_distillation_loss(
-        positive, negative, positive, negative, mask, temperature=2.0
-    )
-    assert torch.isclose(loss, torch.tensor(0.0), atol=1e-7)
+    scores = torch.tensor([[0.0, 1.0, 2.0]])
+    loss = listwise_logit_distillation_loss(scores, scores, temperature=2.0)
+    assert torch.isclose(loss, torch.tensor(0.0), atol=2e-7)
 
 
 def test_combined_kd_loss_backpropagates_only_to_student():
-    student_positive = torch.tensor([[0.2, 0.3]], requires_grad=True)
-    student_negative = torch.tensor([[-0.2, -0.3]], requires_grad=True)
-    teacher_positive = torch.tensor([[1.0, 1.2]])
-    teacher_negative = torch.tensor([[-1.0, -1.2]])
-    positives = torch.tensor([[1, 2]])
+    task_input = torch.tensor(0.7, requires_grad=True)
+    student_scores = torch.tensor([[0.2, 0.3, -0.1]], requires_grad=True)
+    teacher_scores = torch.tensor([[1.0, 1.2, -1.0]])
     total, task, kd = combined_distillation_loss(
-        student_positive,
-        student_negative,
-        teacher_positive,
-        teacher_negative,
-        positives,
+        task_input,
+        student_scores,
+        teacher_scores,
         temperature=2.0,
         task_weight=0.6,
         kd_weight=0.4,
@@ -36,5 +28,4 @@ def test_combined_kd_loss_backpropagates_only_to_student():
     assert torch.isfinite(total)
     assert torch.isfinite(task)
     assert torch.isfinite(kd)
-    assert student_positive.grad is not None
-    assert student_negative.grad is not None
+    assert student_scores.grad is not None
