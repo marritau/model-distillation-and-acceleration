@@ -92,6 +92,12 @@ def main() -> None:
         model = prune_ffn_weights(model, args.pruning_amount)
 
     store = SequenceStore.load(args.sequences)
+    # Measure runtime memory before the larger evaluation tensors affect the
+    # process high-water mark. Every variant is launched in a fresh process.
+    latency = benchmark(
+        model, store, args.sequence_length, args.warmup, args.iterations
+    )
+    memory = psutil.Process(os.getpid()).memory_info()
     quality = evaluate_sampled(
         model,
         store,
@@ -103,10 +109,6 @@ def main() -> None:
         max_users=None,
         batch_size=config["batch_size"],
     )
-    latency = benchmark(
-        model, store, args.sequence_length, args.warmup, args.iterations
-    )
-    memory = psutil.Process(os.getpid()).memory_info()
     result = {
         "variant": args.variant,
         "sequence_length": args.sequence_length,

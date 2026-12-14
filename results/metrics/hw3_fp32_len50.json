@@ -14,10 +14,10 @@
     "candidates": 1000,
     "warmup": 100,
     "iterations": 500,
-    "mean_ms": 0.4963716,
-    "median_ms": 0.48635,
-    "p95_ms": 0.53504,
-    "throughput_requests_s": 2014.619692182228
+    "mean_ms": 0.568625,
+    "median_ms": 0.5044,
+    "p95_ms": 1.019505,
+    "throughput_requests_s": 1758.6282699494393
   },
   "model": {
     "parameters": 793152,
@@ -39,7 +39,7 @@
     "logical_cpus": 20,
     "torch": "2.3.0+cpu",
     "numpy": "1.26.4",
-    "rss_mb_after_benchmark": 292.7421875,
-    "peak_working_set_mb": 293.1796875
+    "rss_mb_after_benchmark": 265.69140625,
+    "peak_working_set_mb": 265.69140625
   }
 }
