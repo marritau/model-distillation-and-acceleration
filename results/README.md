@@ -10,3 +10,8 @@ committed.
 - `benchmarks/hw1_memory.json`: focused working-set measurement.
 - `profiles/hw1_operator_summary.json`: top CPU operators.
 - `profiles/hw1_operator_table.txt`: readable PyTorch profiler table.
+- `metrics/hw2_student_plain.json`: plain-student training and evaluation.
+- `metrics/hw2_student_kd.json`: distilled-student training and evaluation.
+- `metrics/hw2_comparison.json`: frozen teacher/plain/KD comparison.
+- `benchmarks/hw2_student_plain_cpu.json`: plain-student CPU benchmark.
+- `benchmarks/hw2_student_kd_cpu.json`: distilled-student CPU benchmark.

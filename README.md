@@ -26,6 +26,34 @@ analysis of acceleration options.
 - [CPU benchmark](results/benchmarks/hw1_cpu.json)
 - [Profiler summary](results/profiles/hw1_operator_summary.json)
 
+## Homework 2
+
+The second assignment implements offline knowledge distillation from the fixed
+HW1 teacher into a smaller SASRec student. A plain student with exactly the same
+architecture, seed, data, and five-epoch training budget is retained as the
+control experiment.
+
+- [Homework 2 report](docs/hw2_report.md)
+- [Plain student configuration](configs/hw2_student_plain.json)
+- [Distilled student configuration](configs/hw2_student_kd.json)
+- [Plain student summary](results/metrics/hw2_student_plain.json)
+- [Distilled student summary](results/metrics/hw2_student_kd.json)
+- [HW2 comparison](results/metrics/hw2_comparison.json)
+
+The HW1 teacher checkpoint is reused and is not retrained. Run the new HW2
+experiments with:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.train_student `
+  --config configs\hw2_student_plain.json `
+  --output-dir checkpoints\hw2_student_plain
+
+.\.venv\Scripts\python.exe -m scripts.train_student `
+  --config configs\hw2_student_kd.json `
+  --teacher-checkpoint checkpoints\hw1_teacher\best.pt `
+  --output-dir checkpoints\hw2_student_kd
+```
+
 Reproduce the local pipeline from the repository root:
 
 ```powershell

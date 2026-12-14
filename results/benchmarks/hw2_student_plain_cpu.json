@@ -1,0 +1,92 @@
+{
+  "protocol": {
+    "threads": 1,
+    "warmup": 100,
+    "iterations": 500,
+    "precision": "FP32",
+    "timer": "time.perf_counter_ns"
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 20,
+    "torch": "2.3.0+cpu",
+    "numpy": "1.26.4",
+    "rss_mb_after_benchmark": 269.921875,
+    "peak_working_set_mb": 269.921875
+  },
+  "model": {
+    "parameters": 793152,
+    "trainable_parameters": 793152,
+    "fp32_size_mb": 3.025634765625
+  },
+  "checkpoint_size_mb": 3.033357620239258,
+  "measurements": [
+    {
+      "sequence_length": 20,
+      "batch_size": 1,
+      "candidates": 100,
+      "iterations": 500,
+      "mean_ms": 0.41914819999999997,
+      "median_ms": 0.4032,
+      "p90_ms": 0.46834,
+      "p95_ms": 0.5230049999999998,
+      "throughput_requests_s": 2385.7909923029615
+    },
+    {
+      "sequence_length": 20,
+      "batch_size": 1,
+      "candidates": 1000,
+      "iterations": 500,
+      "mean_ms": 0.4416216,
+      "median_ms": 0.43125,
+      "p90_ms": 0.48088000000000003,
+      "p95_ms": 0.5051149999999999,
+      "throughput_requests_s": 2264.3819958081763
+    },
+    {
+      "sequence_length": 50,
+      "batch_size": 1,
+      "candidates": 100,
+      "iterations": 500,
+      "mean_ms": 0.5929326,
+      "median_ms": 0.5831500000000001,
+      "p90_ms": 0.62802,
+      "p95_ms": 0.6527749999999998,
+      "throughput_requests_s": 1686.5323309934383
+    },
+    {
+      "sequence_length": 50,
+      "batch_size": 1,
+      "candidates": 1000,
+      "iterations": 500,
+      "mean_ms": 0.6071498000000001,
+      "median_ms": 0.5995,
+      "p90_ms": 0.6468100000000001,
+      "p95_ms": 0.677155,
+      "throughput_requests_s": 1647.0399891427123
+    },
+    {
+      "sequence_length": 100,
+      "batch_size": 1,
+      "candidates": 100,
+      "iterations": 500,
+      "mean_ms": 0.9952934,
+      "median_ms": 0.99085,
+      "p90_ms": 1.06027,
+      "p95_ms": 1.1118949999999999,
+      "throughput_requests_s": 1004.7288568375917
+    },
+    {
+      "sequence_length": 100,
+      "batch_size": 1,
+      "candidates": 1000,
+      "iterations": 500,
+      "mean_ms": 1.0092546,
+      "median_ms": 1.01125,
+      "p90_ms": 1.06834,
+      "p95_ms": 1.1166399999999999,
+      "throughput_requests_s": 990.8302622549355
+    }
+  ]
+}

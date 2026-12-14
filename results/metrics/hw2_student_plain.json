@@ -1,0 +1,98 @@
+{
+  "model": "SASRec student plain",
+  "config": {
+    "seed": 42,
+    "max_len": 100,
+    "hidden_dim": 64,
+    "num_blocks": 2,
+    "num_heads": 2,
+    "dropout": 0.2,
+    "batch_size": 128,
+    "epochs": 5,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "eval_negatives": 100,
+    "early_stopping_patience": 2,
+    "validation_users_per_epoch": 1024,
+    "distillation": false
+  },
+  "model_summary": {
+    "parameters": 793152,
+    "trainable_parameters": 793152,
+    "fp32_size_mb": 3.025634765625
+  },
+  "best_validation_ndcg_at_10": 0.5856064267632966,
+  "test": {
+    "users": 7176,
+    "ndcg_at_10": 0.5542593375254865,
+    "recall_at_10": 0.8908862876254181,
+    "mrr_at_10": 0.4492958782360974
+  },
+  "epochs_completed": 5,
+  "total_training_seconds": 73.8442761999977,
+  "teacher_checkpoint_reused": null,
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.3.0+cpu",
+    "device": "cpu",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch_threads": 14
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "total_loss": 0.8727014807232639,
+      "task_loss": 0.8727014807232639,
+      "kd_loss": 0.0,
+      "seconds": 12.580022199996165,
+      "users": 1024,
+      "ndcg_at_10": 0.4882681108543284,
+      "recall_at_10": 0.822265625,
+      "mrr_at_10": 0.38503960503472157
+    },
+    {
+      "epoch": 2,
+      "total_loss": 0.5476416427838174,
+      "task_loss": 0.5476416427838174,
+      "kd_loss": 0.0,
+      "seconds": 12.936873499995272,
+      "users": 1024,
+      "ndcg_at_10": 0.49792675065935577,
+      "recall_at_10": 0.8330078125,
+      "mrr_at_10": 0.3946622333829359
+    },
+    {
+      "epoch": 3,
+      "total_loss": 0.4930550293964252,
+      "task_loss": 0.4930550293964252,
+      "kd_loss": 0.0,
+      "seconds": 13.517782200004149,
+      "users": 1024,
+      "ndcg_at_10": 0.5248403021688615,
+      "recall_at_10": 0.8525390625,
+      "mrr_at_10": 0.4238723028273804
+    },
+    {
+      "epoch": 4,
+      "total_loss": 0.4479668203153108,
+      "task_loss": 0.4479668203153108,
+      "kd_loss": 0.0,
+      "seconds": 13.418091599996842,
+      "users": 1024,
+      "ndcg_at_10": 0.555334718294587,
+      "recall_at_10": 0.8857421875,
+      "mrr_at_10": 0.4523181733630947
+    },
+    {
+      "epoch": 5,
+      "total_loss": 0.41369982194482235,
+      "task_loss": 0.41369982194482235,
+      "kd_loss": 0.0,
+      "seconds": 13.514888499994413,
+      "users": 1024,
+      "ndcg_at_10": 0.5856064267632966,
+      "recall_at_10": 0.8984375,
+      "mrr_at_10": 0.4871857173859122
+    }
+  ]
+}

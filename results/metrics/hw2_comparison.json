@@ -1,0 +1,62 @@
+{
+  "protocol": {
+    "dataset": "KuaiRec 2.0 big_matrix",
+    "split": "leave-two-out per user",
+    "evaluation": "one positive plus 100 deterministic sampled negatives",
+    "epochs": 5,
+    "seed": 42,
+    "cpu_benchmark": "one thread, batch 1, sequence length 100, 1000 candidates"
+  },
+  "models": {
+    "teacher_fp32": {
+      "parameters": 2179456,
+      "theoretical_size_mib": 8.31396484375,
+      "ndcg_at_10": 0.6034355501545037,
+      "recall_at_10": 0.9222408026755853,
+      "mrr_at_10": 0.5030675996708626,
+      "median_latency_ms": 4.87525,
+      "p95_latency_ms": 5.490505,
+      "peak_process_working_set_mib": 281.51171875
+    },
+    "student_plain_fp32": {
+      "parameters": 793152,
+      "theoretical_size_mib": 3.025634765625,
+      "ndcg_at_10": 0.5542593375254865,
+      "recall_at_10": 0.8908862876254181,
+      "mrr_at_10": 0.4492958782360974,
+      "median_latency_ms": 1.01125,
+      "p95_latency_ms": 1.11664,
+      "peak_process_working_set_mib": 269.921875,
+      "training_seconds": 73.8442761999977
+    },
+    "student_kd_fp32": {
+      "parameters": 793152,
+      "theoretical_size_mib": 3.025634765625,
+      "ndcg_at_10": 0.5566382941365657,
+      "recall_at_10": 0.8910256410256411,
+      "mrr_at_10": 0.45248137530746413,
+      "median_latency_ms": 1.0036,
+      "p95_latency_ms": 1.14085,
+      "peak_process_working_set_mib": 269.0859375,
+      "training_seconds": 108.70857180000166
+    }
+  },
+  "derived": {
+    "parameter_reduction_percent": 63.60871409957475,
+    "theoretical_size_reduction_percent": 63.60871409957475,
+    "teacher_to_kd_median_speedup": 4.858,
+    "teacher_to_kd_p95_speedup": 4.813,
+    "kd_ndcg_gain_over_plain": 0.0023789566110792,
+    "kd_mrr_gain_over_plain": 0.0031854970713667,
+    "kd_fraction_of_plain_ndcg_gap_recovered_percent": 4.837
+  },
+  "kd_tuning": {
+    "temperature": 2.0,
+    "pilot_task_weight": 0.6,
+    "pilot_kd_weight": 0.4,
+    "pilot_validation_ndcg_at_10": 0.5761288167740297,
+    "selected_task_weight": 0.8,
+    "selected_kd_weight": 0.2,
+    "selected_validation_ndcg_at_10": 0.5838258449645719
+  }
+}

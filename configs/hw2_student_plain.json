@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "max_len": 100,
+  "hidden_dim": 64,
+  "num_blocks": 2,
+  "num_heads": 2,
+  "dropout": 0.2,
+  "batch_size": 128,
+  "epochs": 5,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "eval_negatives": 100,
+  "early_stopping_patience": 2,
+  "validation_users_per_epoch": 1024,
+  "distillation": false
+}
