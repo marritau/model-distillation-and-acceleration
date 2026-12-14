@@ -1,0 +1,394 @@
+[
+  {
+    "operator": "aten::addmm",
+    "self_cpu_time_us": 78420,
+    "cpu_time_us": 82939,
+    "calls": 600,
+    "self_cpu_memory_bytes": 61440000,
+    "flops": 5898240000
+  },
+  {
+    "operator": "aten::_masked_softmax",
+    "self_cpu_time_us": 44116,
+    "cpu_time_us": 44638,
+    "calls": 200,
+    "self_cpu_memory_bytes": -19480000,
+    "flops": 0
+  },
+  {
+    "operator": "sasrec_score_candidates",
+    "self_cpu_time_us": 43919,
+    "cpu_time_us": 332076,
+    "calls": 50,
+    "self_cpu_memory_bytes": -215207444,
+    "flops": 0
+  },
+  {
+    "operator": "aten::mm",
+    "self_cpu_time_us": 24670,
+    "cpu_time_us": 24670,
+    "calls": 200,
+    "self_cpu_memory_bytes": 30720000,
+    "flops": 1966080000
+  },
+  {
+    "operator": "aten::native_layer_norm",
+    "self_cpu_time_us": 20199,
+    "cpu_time_us": 20481,
+    "calls": 450,
+    "self_cpu_memory_bytes": 9432000,
+    "flops": 0
+  },
+  {
+    "operator": "aten::bmm",
+    "self_cpu_time_us": 15857,
+    "cpu_time_us": 15857,
+    "calls": 450,
+    "self_cpu_memory_bytes": 32200000,
+    "flops": 1036800000
+  },
+  {
+    "operator": "aten::copy_",
+    "self_cpu_time_us": 15014,
+    "cpu_time_us": 15014,
+    "calls": 1350,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::gelu",
+    "self_cpu_time_us": 14368,
+    "cpu_time_us": 14368,
+    "calls": 200,
+    "self_cpu_memory_bytes": 40960000,
+    "flops": 0
+  },
+  {
+    "operator": "aten::_native_multi_head_attention",
+    "self_cpu_time_us": 10404,
+    "cpu_time_us": 134476,
+    "calls": 200,
+    "self_cpu_memory_bytes": -115289600,
+    "flops": 0
+  },
+  {
+    "operator": "aten::masked_fill_",
+    "self_cpu_time_us": 6021,
+    "cpu_time_us": 6021,
+    "calls": 500,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::linear",
+    "self_cpu_time_us": 4560,
+    "cpu_time_us": 78671,
+    "calls": 400,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::triu",
+    "self_cpu_time_us": 4021,
+    "cpu_time_us": 4021,
+    "calls": 200,
+    "self_cpu_memory_bytes": 1970000,
+    "flops": 0
+  },
+  {
+    "operator": "aten::expand",
+    "self_cpu_time_us": 3943,
+    "cpu_time_us": 3967,
+    "calls": 1450,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::_transform_bias_rescale_qkv",
+    "self_cpu_time_us": 3865,
+    "cpu_time_us": 7004,
+    "calls": 200,
+    "self_cpu_memory_bytes": -5990400,
+    "flops": 0
+  },
+  {
+    "operator": "aten::index_select",
+    "self_cpu_time_us": 3456,
+    "cpu_time_us": 4491,
+    "calls": 150,
+    "self_cpu_memory_bytes": 30617600,
+    "flops": 0
+  },
+  {
+    "operator": "aten::masked_fill",
+    "self_cpu_time_us": 2843,
+    "cpu_time_us": 10943,
+    "calls": 300,
+    "self_cpu_memory_bytes": -256000,
+    "flops": 0
+  },
+  {
+    "operator": "aten::transpose",
+    "self_cpu_time_us": 2692,
+    "cpu_time_us": 2818,
+    "calls": 1000,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::clone",
+    "self_cpu_time_us": 2601,
+    "cpu_time_us": 5962,
+    "calls": 500,
+    "self_cpu_memory_bytes": -6246400,
+    "flops": 0
+  },
+  {
+    "operator": "aten::add",
+    "self_cpu_time_us": 2412,
+    "cpu_time_us": 2412,
+    "calls": 450,
+    "self_cpu_memory_bytes": 22784000,
+    "flops": 5760000
+  },
+  {
+    "operator": "aten::to",
+    "self_cpu_time_us": 2199,
+    "cpu_time_us": 12134,
+    "calls": 250,
+    "self_cpu_memory_bytes": 1240028,
+    "flops": 0
+  },
+  {
+    "operator": "aten::empty_like",
+    "self_cpu_time_us": 2164,
+    "cpu_time_us": 2570,
+    "calls": 900,
+    "self_cpu_memory_bytes": 42638400,
+    "flops": 0
+  },
+  {
+    "operator": "aten::reshape",
+    "self_cpu_time_us": 2114,
+    "cpu_time_us": 2288,
+    "calls": 1050,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::layer_norm",
+    "self_cpu_time_us": 2060,
+    "cpu_time_us": 22541,
+    "calls": 450,
+    "self_cpu_memory_bytes": -188000,
+    "flops": 0
+  },
+  {
+    "operator": "aten::t",
+    "self_cpu_time_us": 1983,
+    "cpu_time_us": 4396,
+    "calls": 800,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::slice",
+    "self_cpu_time_us": 1819,
+    "cpu_time_us": 1840,
+    "calls": 700,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::einsum",
+    "self_cpu_time_us": 1548,
+    "cpu_time_us": 3427,
+    "calls": 50,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::_to_copy",
+    "self_cpu_time_us": 1503,
+    "cpu_time_us": 11419,
+    "calls": 250,
+    "self_cpu_memory_bytes": 1360000,
+    "flops": 0
+  },
+  {
+    "operator": "aten::narrow",
+    "self_cpu_time_us": 1404,
+    "cpu_time_us": 2889,
+    "calls": 600,
+    "self_cpu_memory_bytes": -1382400,
+    "flops": 0
+  },
+  {
+    "operator": "aten::arange",
+    "self_cpu_time_us": 1270,
+    "cpu_time_us": 2586,
+    "calls": 100,
+    "self_cpu_memory_bytes": 8000,
+    "flops": 0
+  },
+  {
+    "operator": "aten::permute",
+    "self_cpu_time_us": 1254,
+    "cpu_time_us": 1264,
+    "calls": 450,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::select",
+    "self_cpu_time_us": 1184,
+    "cpu_time_us": 1211,
+    "calls": 350,
+    "self_cpu_memory_bytes": 102400,
+    "flops": 0
+  },
+  {
+    "operator": "aten::embedding",
+    "self_cpu_time_us": 1154,
+    "cpu_time_us": 6022,
+    "calls": 150,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::ones",
+    "self_cpu_time_us": 1099,
+    "cpu_time_us": 1489,
+    "calls": 200,
+    "self_cpu_memory_bytes": 950000,
+    "flops": 0
+  },
+  {
+    "operator": "aten::unsqueeze",
+    "self_cpu_time_us": 946,
+    "cpu_time_us": 952,
+    "calls": 350,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::zeros_like",
+    "self_cpu_time_us": 865,
+    "cpu_time_us": 1644,
+    "calls": 200,
+    "self_cpu_memory_bytes": -1160000,
+    "flops": 0
+  },
+  {
+    "operator": "aten::empty",
+    "self_cpu_time_us": 749,
+    "cpu_time_us": 749,
+    "calls": 2450,
+    "self_cpu_memory_bytes": 62157200,
+    "flops": 0
+  },
+  {
+    "operator": "aten::mul",
+    "self_cpu_time_us": 592,
+    "cpu_time_us": 1345,
+    "calls": 50,
+    "self_cpu_memory_bytes": 2559752,
+    "flops": 640000
+  },
+  {
+    "operator": "aten::view",
+    "self_cpu_time_us": 484,
+    "cpu_time_us": 484,
+    "calls": 4750,
+    "self_cpu_memory_bytes": -9417200,
+    "flops": 0
+  },
+  {
+    "operator": "aten::fill_",
+    "self_cpu_time_us": 414,
+    "cpu_time_us": 414,
+    "calls": 200,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::empty_strided",
+    "self_cpu_time_us": 408,
+    "cpu_time_us": 408,
+    "calls": 650,
+    "self_cpu_memory_bytes": 32720200,
+    "flops": 0
+  },
+  {
+    "operator": "aten::contiguous",
+    "self_cpu_time_us": 370,
+    "cpu_time_us": 3092,
+    "calls": 200,
+    "self_cpu_memory_bytes": 716800,
+    "flops": 0
+  },
+  {
+    "operator": "aten::resize_",
+    "self_cpu_time_us": 331,
+    "cpu_time_us": 331,
+    "calls": 50,
+    "self_cpu_memory_bytes": 36000,
+    "flops": 0
+  },
+  {
+    "operator": "aten::eq",
+    "self_cpu_time_us": 308,
+    "cpu_time_us": 308,
+    "calls": 50,
+    "self_cpu_memory_bytes": 5064,
+    "flops": 0
+  },
+  {
+    "operator": "aten::as_strided",
+    "self_cpu_time_us": 256,
+    "cpu_time_us": 256,
+    "calls": 4300,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::zero_",
+    "self_cpu_time_us": 201,
+    "cpu_time_us": 201,
+    "calls": 200,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::resolve_conj",
+    "self_cpu_time_us": 8,
+    "cpu_time_us": 8,
+    "calls": 2500,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::_unsafe_view",
+    "self_cpu_time_us": 5,
+    "cpu_time_us": 5,
+    "calls": 200,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::_reshape_alias",
+    "self_cpu_time_us": 2,
+    "cpu_time_us": 2,
+    "calls": 50,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  },
+  {
+    "operator": "aten::dropout",
+    "self_cpu_time_us": 1,
+    "cpu_time_us": 1,
+    "calls": 450,
+    "self_cpu_memory_bytes": 0,
+    "flops": 0
+  }
+]

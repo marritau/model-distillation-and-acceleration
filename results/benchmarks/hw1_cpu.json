@@ -1,0 +1,322 @@
+{
+  "protocol": {
+    "threads": 1,
+    "warmup": 50,
+    "iterations": 300,
+    "precision": "FP32",
+    "timer": "time.perf_counter_ns"
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 20,
+    "torch": "2.3.0+cpu",
+    "numpy": "1.26.4",
+    "rss_mb_after_benchmark": 326.2890625
+  },
+  "model": {
+    "parameters": 2179456,
+    "trainable_parameters": 2179456,
+    "fp32_size_mb": 8.31396484375
+  },
+  "checkpoint_size_mb": 8.327898025512695,
+  "measurements": [
+    {
+      "sequence_length": 20,
+      "batch_size": 1,
+      "candidates": 100,
+      "iterations": 300,
+      "mean_ms": 2.1675123333333333,
+      "median_ms": 2.03095,
+      "p90_ms": 2.6432500000000005,
+      "p95_ms": 3.4823300000000006,
+      "throughput_requests_s": 461.3583898100081
+    },
+    {
+      "sequence_length": 20,
+      "batch_size": 1,
+      "candidates": 500,
+      "iterations": 300,
+      "mean_ms": 1.8245710000000002,
+      "median_ms": 1.71505,
+      "p90_ms": 2.18768,
+      "p95_ms": 2.3746900000000006,
+      "throughput_requests_s": 548.0740404182682
+    },
+    {
+      "sequence_length": 20,
+      "batch_size": 1,
+      "candidates": 1000,
+      "iterations": 300,
+      "mean_ms": 1.7909730000000001,
+      "median_ms": 1.702,
+      "p90_ms": 2.05086,
+      "p95_ms": 2.2602700000000002,
+      "throughput_requests_s": 558.355709438389
+    },
+    {
+      "sequence_length": 20,
+      "batch_size": 8,
+      "candidates": 100,
+      "iterations": 300,
+      "mean_ms": 6.4426429999999995,
+      "median_ms": 6.2639499999999995,
+      "p90_ms": 7.27656,
+      "p95_ms": 7.692005,
+      "throughput_requests_s": 1241.726415696167
+    },
+    {
+      "sequence_length": 20,
+      "batch_size": 8,
+      "candidates": 500,
+      "iterations": 300,
+      "mean_ms": 7.874709666666666,
+      "median_ms": 7.58615,
+      "p90_ms": 9.78608,
+      "p95_ms": 10.468555,
+      "throughput_requests_s": 1015.9104701807207
+    },
+    {
+      "sequence_length": 20,
+      "batch_size": 8,
+      "candidates": 1000,
+      "iterations": 300,
+      "mean_ms": 7.185703333333333,
+      "median_ms": 7.00865,
+      "p90_ms": 8.2849,
+      "p95_ms": 8.877659999999999,
+      "throughput_requests_s": 1113.321776434782
+    },
+    {
+      "sequence_length": 20,
+      "batch_size": 32,
+      "candidates": 100,
+      "iterations": 300,
+      "mean_ms": 24.988809666666665,
+      "median_ms": 24.3559,
+      "p90_ms": 28.923640000000006,
+      "p95_ms": 29.74783,
+      "throughput_requests_s": 1280.5732016393633
+    },
+    {
+      "sequence_length": 20,
+      "batch_size": 32,
+      "candidates": 500,
+      "iterations": 300,
+      "mean_ms": 29.947437333333333,
+      "median_ms": 29.2486,
+      "p90_ms": 35.12419,
+      "p95_ms": 37.96177,
+      "throughput_requests_s": 1068.538841698553
+    },
+    {
+      "sequence_length": 20,
+      "batch_size": 32,
+      "candidates": 1000,
+      "iterations": 300,
+      "mean_ms": 27.30108266666667,
+      "median_ms": 26.61975,
+      "p90_ms": 31.611670000000004,
+      "p95_ms": 32.8745,
+      "throughput_requests_s": 1172.1146882966104
+    },
+    {
+      "sequence_length": 50,
+      "batch_size": 1,
+      "candidates": 100,
+      "iterations": 300,
+      "mean_ms": 3.043960333333333,
+      "median_ms": 2.9654,
+      "p90_ms": 3.5771700000000006,
+      "p95_ms": 3.7440350000000002,
+      "throughput_requests_s": 328.51939266400865
+    },
+    {
+      "sequence_length": 50,
+      "batch_size": 1,
+      "candidates": 500,
+      "iterations": 300,
+      "mean_ms": 2.7432546666666666,
+      "median_ms": 2.6677999999999997,
+      "p90_ms": 2.98225,
+      "p95_ms": 3.2629300000000003,
+      "throughput_requests_s": 364.53050172520136
+    },
+    {
+      "sequence_length": 50,
+      "batch_size": 1,
+      "candidates": 1000,
+      "iterations": 300,
+      "mean_ms": 2.707689333333333,
+      "median_ms": 2.6529,
+      "p90_ms": 2.9258200000000003,
+      "p95_ms": 3.0253200000000002,
+      "throughput_requests_s": 369.31858750905445
+    },
+    {
+      "sequence_length": 50,
+      "batch_size": 8,
+      "candidates": 100,
+      "iterations": 300,
+      "mean_ms": 17.578367666666665,
+      "median_ms": 17.1503,
+      "p90_ms": 20.15624,
+      "p95_ms": 21.154075000000002,
+      "throughput_requests_s": 455.10482837209975
+    },
+    {
+      "sequence_length": 50,
+      "batch_size": 8,
+      "candidates": 500,
+      "iterations": 300,
+      "mean_ms": 16.356454333333335,
+      "median_ms": 15.8625,
+      "p90_ms": 18.411190000000005,
+      "p95_ms": 19.380560000000003,
+      "throughput_requests_s": 489.10355734595527
+    },
+    {
+      "sequence_length": 50,
+      "batch_size": 8,
+      "candidates": 1000,
+      "iterations": 300,
+      "mean_ms": 16.044212666666667,
+      "median_ms": 15.89385,
+      "p90_ms": 17.53973,
+      "p95_ms": 17.82951,
+      "throughput_requests_s": 498.6221615362117
+    },
+    {
+      "sequence_length": 50,
+      "batch_size": 32,
+      "candidates": 100,
+      "iterations": 300,
+      "mean_ms": 56.170399999999994,
+      "median_ms": 55.63175,
+      "p90_ms": 60.45405,
+      "p95_ms": 61.77661,
+      "throughput_requests_s": 569.6950707134007
+    },
+    {
+      "sequence_length": 50,
+      "batch_size": 32,
+      "candidates": 500,
+      "iterations": 300,
+      "mean_ms": 57.69281133333334,
+      "median_ms": 57.28475,
+      "p90_ms": 61.12957,
+      "p95_ms": 62.514955,
+      "throughput_requests_s": 554.6618245921961
+    },
+    {
+      "sequence_length": 50,
+      "batch_size": 32,
+      "candidates": 1000,
+      "iterations": 300,
+      "mean_ms": 62.141142333333335,
+      "median_ms": 60.5761,
+      "p90_ms": 67.38452000000001,
+      "p95_ms": 74.5347,
+      "throughput_requests_s": 514.9567387794024
+    },
+    {
+      "sequence_length": 100,
+      "batch_size": 1,
+      "candidates": 100,
+      "iterations": 300,
+      "mean_ms": 4.764221,
+      "median_ms": 4.72595,
+      "p90_ms": 5.01727,
+      "p95_ms": 5.291200000000001,
+      "throughput_requests_s": 209.89790356072902
+    },
+    {
+      "sequence_length": 100,
+      "batch_size": 1,
+      "candidates": 500,
+      "iterations": 300,
+      "mean_ms": 4.708398333333334,
+      "median_ms": 4.6423000000000005,
+      "p90_ms": 4.91028,
+      "p95_ms": 5.07662,
+      "throughput_requests_s": 212.38644847026887
+    },
+    {
+      "sequence_length": 100,
+      "batch_size": 1,
+      "candidates": 1000,
+      "iterations": 300,
+      "mean_ms": 4.963880666666666,
+      "median_ms": 4.87525,
+      "p90_ms": 5.283460000000001,
+      "p95_ms": 5.490505,
+      "throughput_requests_s": 201.45528612627137
+    },
+    {
+      "sequence_length": 100,
+      "batch_size": 8,
+      "candidates": 100,
+      "iterations": 300,
+      "mean_ms": 32.01372766666667,
+      "median_ms": 31.771349999999998,
+      "p90_ms": 34.29605000000001,
+      "p95_ms": 35.720060000000004,
+      "throughput_requests_s": 249.89279859245383
+    },
+    {
+      "sequence_length": 100,
+      "batch_size": 8,
+      "candidates": 500,
+      "iterations": 300,
+      "mean_ms": 44.274120333333336,
+      "median_ms": 43.83255,
+      "p90_ms": 59.43527,
+      "p95_ms": 62.43367,
+      "throughput_requests_s": 180.69246638372886
+    },
+    {
+      "sequence_length": 100,
+      "batch_size": 8,
+      "candidates": 1000,
+      "iterations": 300,
+      "mean_ms": 44.333148,
+      "median_ms": 42.793499999999995,
+      "p90_ms": 59.15648,
+      "p95_ms": 60.522675,
+      "throughput_requests_s": 180.45188218982327
+    },
+    {
+      "sequence_length": 100,
+      "batch_size": 32,
+      "candidates": 100,
+      "iterations": 300,
+      "mean_ms": 130.43964433333335,
+      "median_ms": 128.8803,
+      "p90_ms": 138.89119000000002,
+      "p95_ms": 142.978125,
+      "throughput_requests_s": 245.32418931030864
+    },
+    {
+      "sequence_length": 100,
+      "batch_size": 32,
+      "candidates": 500,
+      "iterations": 300,
+      "mean_ms": 142.36949233333334,
+      "median_ms": 131.92425,
+      "p90_ms": 152.91025000000002,
+      "p95_ms": 250.875515,
+      "throughput_requests_s": 224.76725508775138
+    },
+    {
+      "sequence_length": 100,
+      "batch_size": 32,
+      "candidates": 1000,
+      "iterations": 300,
+      "mean_ms": 163.21073866666666,
+      "median_ms": 136.92325,
+      "p90_ms": 226.27955,
+      "p95_ms": 230.226985,
+      "throughput_requests_s": 196.06553013251892
+    }
+  ]
+}

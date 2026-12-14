@@ -1,0 +1,86 @@
+{
+  "model": "SASRec teacher FP32",
+  "config": {
+    "seed": 42,
+    "max_len": 100,
+    "hidden_dim": 128,
+    "num_blocks": 4,
+    "num_heads": 4,
+    "dropout": 0.2,
+    "batch_size": 128,
+    "epochs": 5,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "eval_negatives": 100,
+    "early_stopping_patience": 2,
+    "validation_users_per_epoch": 1024
+  },
+  "model_summary": {
+    "parameters": 2179456,
+    "trainable_parameters": 2179456,
+    "fp32_size_mb": 8.31396484375
+  },
+  "best_validation_ndcg_at_10": 0.6309722247677569,
+  "test": {
+    "users": 7176,
+    "ndcg_at_10": 0.6034355501545037,
+    "recall_at_10": 0.9222408026755853,
+    "mrr_at_10": 0.5030675996708626
+  },
+  "epochs_completed": 5,
+  "total_training_seconds": 518.3422099999952,
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.3.0+cpu",
+    "device": "cpu",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch_threads": 14
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.7361954356494703,
+      "seconds": 99.02304919999733,
+      "users": 1024,
+      "ndcg_at_10": 0.48487097667884616,
+      "recall_at_10": 0.8154296875,
+      "mrr_at_10": 0.3828810918898806
+    },
+    {
+      "epoch": 2,
+      "loss": 0.4995199985671462,
+      "seconds": 99.69924110000284,
+      "users": 1024,
+      "ndcg_at_10": 0.5252942154914869,
+      "recall_at_10": 0.857421875,
+      "mrr_at_10": 0.4223811073908722
+    },
+    {
+      "epoch": 3,
+      "loss": 0.435740355859723,
+      "seconds": 97.26004919999832,
+      "users": 1024,
+      "ndcg_at_10": 0.5765951936744222,
+      "recall_at_10": 0.896484375,
+      "mrr_at_10": 0.47638385106646797
+    },
+    {
+      "epoch": 4,
+      "loss": 0.3914967853772013,
+      "seconds": 92.08648920000269,
+      "users": 1024,
+      "ndcg_at_10": 0.6076996191648493,
+      "recall_at_10": 0.9111328125,
+      "mrr_at_10": 0.511888098338293
+    },
+    {
+      "epoch": 5,
+      "loss": 0.36309213857901723,
+      "seconds": 101.63618510000379,
+      "users": 1024,
+      "ndcg_at_10": 0.6309722247677569,
+      "recall_at_10": 0.92578125,
+      "mrr_at_10": 0.538089425223214
+    }
+  ]
+}
