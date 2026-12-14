@@ -22,7 +22,10 @@
   "model": {
     "parameters": 33920,
     "trainable_parameters": 33920,
-    "fp32_size_mb": 0.12939453125
+    "fp32_size_mb": 0.12939453125,
+    "source_fp32_parameters": 793152,
+    "source_fp32_size_mb": 3.025634765625,
+    "parameter_count_scope": "registered parameters only; packed quantized weights are excluded"
   },
   "serialized_state_size_mb": 0.9507732391357422,
   "weight_sparsity": 0.0,

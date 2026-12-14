@@ -86,6 +86,7 @@ def main() -> None:
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     model, config = load_model(args.checkpoint)
+    source_model_summary = parameter_summary(model)
     if args.variant == "int8":
         model = quantize_for_cpu(model)
     elif args.variant == "pruned":
@@ -109,13 +110,24 @@ def main() -> None:
         max_users=None,
         batch_size=config["batch_size"],
     )
+    runtime_model_summary = parameter_summary(model)
+    if args.variant == "int8":
+        runtime_model_summary.update(
+            {
+                "source_fp32_parameters": source_model_summary["parameters"],
+                "source_fp32_size_mb": source_model_summary["fp32_size_mb"],
+                "parameter_count_scope": (
+                    "registered parameters only; packed quantized weights are excluded"
+                ),
+            }
+        )
     result = {
         "variant": args.variant,
         "sequence_length": args.sequence_length,
         "pruning_amount": args.pruning_amount if args.variant == "pruned" else None,
         "quality": quality.as_dict(),
         "benchmark": latency,
-        "model": parameter_summary(model),
+        "model": runtime_model_summary,
         "serialized_state_size_mb": serialized_state_size_mb(model),
         "weight_sparsity": weight_sparsity(model),
         "protocol": {

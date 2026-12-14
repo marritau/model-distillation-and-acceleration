@@ -52,10 +52,10 @@ FFN cost.
 Offline KD использует крупный teacher только во время обучения, поэтому
 production inference graph остаётся компактным.
 
-В лекции 2 soft targets рассматриваются как более информативный сигнал, чем
-одна жёсткая метка. В рекомендательной задаче это реализовано как распределение
-scores по общему candidate set: teacher передаёт не только правильный объект,
-но и относительное предпочтение между несколькими отрицательными кандидатами.
+Soft targets передают больше информации, чем одна жёсткая метка. В
+рекомендательной задаче это реализовано как распределение scores по общему
+candidate set: teacher передаёт не только правильный объект, но и относительное
+предпочтение между несколькими отрицательными кандидатами.
 
 ## 4. Данные и защита от leakage
 
@@ -301,14 +301,14 @@ production-сценария. Следующий этап — проверить 
 
 ## 15. Источники
 
-1. Лекция 1 курса: profiling, latency, throughput и аппаратные ограничения.
-2. Лекция 2 курса: soft targets, temperature scaling и offline KD.
-3. Лекция 3 курса: precision и dynamic quantization.
-4. Hinton G., Vinyals O., Dean J. *Distilling the Knowledge in a Neural
+1. Hinton G., Vinyals O., Dean J. *Distilling the Knowledge in a Neural
    Network*. 2015. <https://arxiv.org/abs/1503.02531>
-5. Kang W.-C., McAuley J. *Self-Attentive Sequential Recommendation*. ICDM,
+2. Kang W.-C., McAuley J. *Self-Attentive Sequential Recommendation*. ICDM,
    2018. <https://arxiv.org/abs/1808.09781>
-6. Gao C. et al. *KuaiRec: A Fully-observed Dataset and Insights for Evaluating
+3. Gao C. et al. *KuaiRec: A Fully-observed Dataset and Insights for Evaluating
    Recommender Systems*. CIKM, 2022.
    <https://jiawei-chen.github.io/paper/kuairec.pdf>
-7. Примеры курса: <https://github.com/asmaslov/damcourse_ai>
+4. PyTorch KL divergence documentation:
+   <https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.kl_div.html>
+5. PyTorch MultiheadAttention documentation:
+   <https://docs.pytorch.org/docs/stable/generated/torch.nn.MultiheadAttention.html>

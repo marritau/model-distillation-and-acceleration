@@ -40,7 +40,10 @@ x86 CPU без обязательного GPU, режим - batch size 1 и од
 
 ## 3. Baseline
 
-Baseline - лучший компактный вариант предыдущего этапа, KD student seed 42.
+Baseline - зафиксированный reference checkpoint KD student seed 42. Он выбран
+для сопоставимости с ранее выполненным CPU benchmark; максимальный NDCG среди
+трёх KD seeds получен на seed 43 и не используется как основание для выбора
+deployment-конфигурации.
 
 | Показатель | Значение |
 |---|---:|
@@ -117,8 +120,8 @@ embedding и attention остаются плотными, общая доля н
 Median практически не меняется: 0,509 против 0,504 мс. Разница находится на
 уровне шума короткого CPU benchmark и не является ускорением.
 
-Это ожидаемый результат лекции 4: неструктурированная разреженность требует
-специализированных sparse kernels и формата хранения. На целевом стандартном
+Неструктурированная разреженность требует специализированных sparse kernels и
+формата хранения. На целевом стандартном
 PyTorch CPU backend pruning не решает ни размерную, ни latency-проблему, поэтому
 его включение в production graph было бы необоснованным.
 
@@ -182,10 +185,13 @@ benchmark; переносить CPU-результаты напрямую нел
 
 ## 10. Источники
 
-1. Лекция 1: профилирование, latency, throughput и постановка ограничений.
-2. Лекция 2: offline knowledge distillation и temperature scaling.
-3. Лекция 3: dynamic, static и weight-aware quantization.
-4. Лекция 4: структурированное и неструктурированное pruning.
-5. Лекция 6: real-time inference и компромисс latency/throughput.
-6. PyTorch documentation: dynamic quantization and quantized embeddings.
-7. Kang W.-C., McAuley J. *Self-Attentive Sequential Recommendation*. 2018.
+1. PyTorch Quantization documentation:
+   <https://docs.pytorch.org/docs/stable/quantization.html>
+2. PyTorch Pruning tutorial:
+   <https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html>
+3. Hinton G., Vinyals O., Dean J. *Distilling the Knowledge in a Neural
+   Network*. 2015. <https://arxiv.org/abs/1503.02531>
+4. Kang W.-C., McAuley J. *Self-Attentive Sequential Recommendation*. 2018.
+   <https://arxiv.org/abs/1808.09781>
+5. Gao C. et al. *KuaiRec: A Fully-observed Dataset and Insights for Evaluating
+   Recommender Systems*. 2022. <https://jiawei-chen.github.io/paper/kuairec.pdf>

@@ -86,10 +86,10 @@ throughput для фоновой или микропакетной обрабо�
 масштабировать сервис несколькими независимыми worker-процессами или настраивать
 число intra-op потоков отдельно.
 
-Как обсуждалось в лекции 1, производительность нельзя сводить только к FLOPs:
-важны организация памяти, пропускная способность, накладные расходы фреймворка
-и характер нагрузки. Поэтому в работе измеряются реальные latency и throughput,
-а не только число параметров.
+Производительность нельзя сводить только к FLOPs: важны организация памяти,
+пропускная способность, накладные расходы фреймворка и характер нагрузки.
+Поэтому в работе измеряются реальные latency и throughput, а не только число
+параметров.
 
 ## 4. Данные и протокол оценки
 
@@ -356,7 +356,7 @@ LayerNorm, GELU, копирования и mask-related операции зан�
 Предлагаемая student-конфигурация: hidden dimension 64, два блока и две головы.
 Она уменьшает стоимость attention, FFN и промежуточных активаций. Offline
 distillation передаёт student распределение scores teacher-модели. Это напрямую
-следует из подхода teacher–student и soft targets, рассмотренного в лекции 2.
+следует из подхода teacher–student и передачи soft targets.
 
 Ожидаемый выигрыш: уменьшение параметров Transformer-части и latency в несколько
 раз. Цена: отдельное обучение teacher, настройка temperature/loss weights и риск
@@ -374,8 +374,8 @@ distillation передаёт student распределение scores teacher-
 ### 11.3 INT8-квантование
 
 Dynamic или weight-only INT8 для Linear-слоёв должен уменьшить размер весов и
-memory traffic. Transformer-подобные модели указаны в лекции 3 как естественный
-кандидат для динамического квантования.
+memory traffic. Transformer-подобные модели являются естественным кандидатом
+для динамического квантования.
 
 Ожидаемый выигрыш зависит от operator coverage CPU backend. Часть операций
 (softmax, LayerNorm, masking) останется FP32, поэтому четырёхкратное уменьшение
@@ -386,8 +386,7 @@ precision не означает четырёхкратное ускорение 
 
 Можно удалять attention heads, FFN channels или целые blocks с последующим
 дообучением. Структурированный вариант предпочтительнее unstructured pruning:
-как отмечено в лекции 4, разреженные нули сами по себе не ускоряют стандартные
-dense kernels.
+разреженные нули сами по себе не ускоряют стандартные dense kernels.
 
 Этот метод является резервным. Сначала следует проверить student + distillation,
 поскольку компактная student-архитектура уже реализует контролируемое уменьшение
@@ -449,21 +448,18 @@ student, затем проверка сокращённой истории и IN
 
 ## 15. Источники
 
-1. Лекция 1 курса: аппаратные ограничения, profiling, latency, throughput и
-   поиск bottleneck’ов.
-2. Лекция 2 курса: offline knowledge distillation, soft targets, temperature и
-   передача скрытых представлений.
-3. Лекция 3 курса: dynamic/static quantization, INT8 и аппаратная зависимость
-   ускорения.
-4. Лекция 4 курса: structured и unstructured pruning.
-5. Kang W.-C., McAuley J. *Self-Attentive Sequential Recommendation*. ICDM,
+1. Kang W.-C., McAuley J. *Self-Attentive Sequential Recommendation*. ICDM,
    2018. <https://arxiv.org/abs/1808.09781>
-6. Gao C. et al. *KuaiRec: A Fully-observed Dataset and Insights for Evaluating
+2. Gao C. et al. *KuaiRec: A Fully-observed Dataset and Insights for Evaluating
    Recommender Systems*. CIKM, 2022.
    <https://jiawei-chen.github.io/paper/kuairec.pdf>
-7. Официальный репозиторий KuaiRec:
+3. Официальный репозиторий KuaiRec:
    <https://github.com/chongminggao/KuaiRec>
-8. Примеры курса по profiling, distillation, quantization и pruning:
-   <https://github.com/asmaslov/damcourse_ai>
-9. PyTorch Profiler recipe:
+4. Hinton G., Vinyals O., Dean J. *Distilling the Knowledge in a Neural
+   Network*. 2015. <https://arxiv.org/abs/1503.02531>
+5. PyTorch Profiler recipe:
    <https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html>
+6. PyTorch Quantization documentation:
+   <https://docs.pytorch.org/docs/stable/quantization.html>
+7. PyTorch Pruning tutorial:
+   <https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html>
